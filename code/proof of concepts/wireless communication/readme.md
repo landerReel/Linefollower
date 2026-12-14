@@ -1,21 +1,22 @@
-# draadloze communicatie proof of concept
-# Draadloze communicatie proof of concept
+# Proof of Concept: Draadloze Communicatie (WiFi Access Point & Webserver)
 
-Minimale hard- en software waarmee aangetoond wordt dat duplex kan gecommuniceerd worden tussen de microcontroller en een **smartphone**, gebruik makend van **Serial Bluetooth Terminal (Android app)**.
+Deze Proof of Concept demonstreert tweerichtingscommunicatie tussen de **Arduino Nano ESP32 (ESP32-S3)** en een smartphone zonder dat de robot met een USB-kabel verbonden is.
 
-## Configuratie
-* **Hardware:** Arduino Nano ESP32 (met ingebouwde Bluetooth-antenne). Er is geen externe bedrading nodig, we maken gebruik van de ingebouwde blauwe LED (Pin 2) als visuele indicator.
-* **Software Bibliotheek:** `BluetoothSerial.h` (standaard inbegrepen in het ESP32 board package).
+> **Opmerking over Bluetooth:** De Arduino Nano ESP32 (ESP32-S3) beschikt uitsluitend over Bluetooth Low Energy (BLE) en ondersteunt geen Bluetooth Classic (`BluetoothSerial`). Daarom is gekozen voor een ingebouwd **2,4 GHz WiFi Access Point met HTTP-webserver**, dat rechtstreeks via elke standaard smartphonebrowser werkt zonder extra app.
 
-## Opmerkingen
-* Het concept is "Duplex": we tonen aan dat we commando's naar de robot kunnen sturen (RX), én dat de robot statusupdates en data terug kan sturen naar de applicatie (TX).
-* Dit concept wordt in het uiteindelijke project gebruikt om de PID-variabelen (Proportioneel, Integraal, Afgeleide) draadloos te kunnen "tunen" terwijl de robot op de lijn staat, zonder dat deze steeds aan de USB-kabel hoeft te worden aangesloten.
+## Werking (Tweerichtingscommunicatie)
+1. **ESP32 → Smartphone (Telemetrie & Status):**
+   - De microcontroller zet een eigen WiFi-netwerk op (`SSID: Lijnvolger-Robot`, `IP: 192.168.4.1`).
+   - De webpagina haalt via een periodieke `GET /status`-aanvraag (JSON) de actuele status (`RIJDT` / `GESTOPT` / `KALIBREREN`) en de live status van de 8 IR-sensoren op.
+2. **Smartphone → ESP32 (Bediening & Live Tuning):**
+   - Via de knoppen **START**, **STOP** en **KALIBREER** worden HTTP-commando's (`/start`, `/stop`, `/cal`) naar de robot gestuurd.
+   - Via de schuifregelaars worden `basissnelheid`, `maximale snelheid`, `kp`, `ki`, `kd`, `drempel` en `instelpunt` live doorgestuurd via `/set?...` en met **OPSLAAN** (`/save`) permanent bewaard in het flash-geheugen (`Preferences`).
 
-## Gebruiksaanwijzing
-1. **Uploaden:** Upload de `wireless_test.ino` code naar de ESP32. Laat de USB-kabel in de PC zitten en open de Seriële Monitor (115200 baud).
-2. **Koppelen:** Ga op je smartphone naar de Bluetooth-instellingen en koppel met het nieuwe apparaat genaamd `LineFollower_ESP32`.
-3. **App openen:** Download en open een Bluetooth Terminal app (bijvoorbeeld *Serial Bluetooth Terminal* op Android).
-4. **Verbinden & Testen:** Verbind in de app met de ESP32. 
-   * Typ een willekeurig bericht op je pc; het verschijnt op je telefoon.
-   * Typ in de app op je telefoon het cijfer `1` en druk op verzenden. De blauwe LED op de ESP32 gaat aan, en je telefoon ontvangt direct een bevestigingsbericht terug van de robot.
-   * Typ het cijfer `0` om de LED weer uit te schakelen.
+## Bestanden in deze map
+- `WIRELLESCOM_dec13a.ino`: Werkende Arduino-sketch met WiFi SoftAP, ingebouwde HTML/JS-interface en tweerichtings-HTTP-endpoints.
+- `test_wifi.png`: Schermafbeelding van de werkende bedieningspagina en live verbinding op smartphone.
+
+## Testresultaat
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/36a10f46-dd28-449b-b8e8-ca4852852f46" />
+
+
