@@ -17,4 +17,5 @@ Deze Proof of Concept demonstreert tweerichtingscommunicatie tussen de **Arduino
 - `test_wifi.png`: Schermafbeelding van de werkende bedieningspagina en live verbinding op smartphone.
 
 ## Testresultaat
-![Schermafbeelding draadloze bediening](test_wifi.png)
+<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/11f9d4ea-faf8-4aa5-a43f-0962251aa1d7" />
+
