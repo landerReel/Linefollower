@@ -23,3 +23,6 @@ Deze test controleert de uitlezing, volgorde (links naar rechts) en het contrast
    - **Wit papier:** ca. `1350 – 2300`
    - **Zwarte lijn (tape/toner):** ca. `3800 – 4095`
 3. **Controle in de Seriële Monitor (`115200 baud`):** Schuif de zwarte lijn langzaam van links (`S1`) naar rechts (`S8`) onder de sensorbalk en controleer of de piekwaarde (`~4000`) in exact dezelfde volgorde van `S1` naar `S8` verschuift.
+
+<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/4f99a226-740c-44a1-89c2-96329fe9854f" />
+
