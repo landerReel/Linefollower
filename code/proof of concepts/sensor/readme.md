@@ -1,12 +1,25 @@
-# Sensoren proof of concept
+# Proof of Concept: 8-kanaals Analoge IR-sensorarray
 
-minimale hard- en software die aantoont dat minimaal 6 sensoren onafhankelijk van elkaar kunnen uitgelezen worden (geen calibratie, normalisatie of interpolatie). Hierbij moet een zo groot mogelijk bereik van de AD converter benut worden (indien van toepassing)
-Dit script is een "Proof of Concept" om te bewijzen dat we de hardware van de lijn-sensoren correct hebben aangesloten en dat de ESP32 deze accuraat kan uitlezen, zónder dat we de data al gaan bewerken.
+Deze test controleert de uitlezing, volgorde (links naar rechts) en het contrast tussen een witte ondergrond en een zwarte lijn voor alle 8 infrarood-reflectiesensoren op 12-bit resolutie (`0–4095`).
 
-Hoe werkt het?
+## Aansluitschema
 
-Ruwe data (Geen kalibratie): In deze testfase doen we nog geen wiskunde. We normaliseren de waarden niet (bijvoorbeeld omzetten naar percentages) en stellen nog geen grens in voor wat 'zwart' of 'wit' is. We sturen de pure, ruwe getallen direct door naar de computer om te bewijzen dat de hardware werkt.
+| Arduino Nano ESP32 | IR-sensorarray Pin | Positie op robot | Positiegewicht (PID) |
+| :--- | :--- | :--- | :---: |
+| `A0` | `S1` (OUT1) | Uiterst links | `-7` |
+| `A1` | `S2` (OUT2) | Links-buiten | `-5` |
+| `A2` | `S3` (OUT3) | Links-midden | `-3` |
+| `A3` | `S4` (OUT4) | Links-centrum | `-1` |
+| `A4` | `S5` (OUT5) | Rechts-centrum | `+1` |
+| `A5` | `S6` (OUT6) | Rechts-midden | `+3` |
+| `A6` | `S7` (OUT7) | Rechts-buiten | `+5` |
+| `A7` | `S8` (OUT8) | Uiterst rechts | `+7` |
+| `3V3` (of `5V`) | `VCC` | Voeding sensorbalk | — |
+| `GND` | `GND` | Gemeenschappelijke massa | — |
 
-Maximale bereik (12-bit ADC): Een standaard Arduino (zoals de Uno) meet analoge signalen in 10-bit, wat waarden oplevert van 0 tot 1023. De ESP32 is veel krachtiger en heeft een 12-bit Analoog-naar-Digitaal Converter (ADC). In de code dwingen we de ESP32 om dit maximale bereik te gebruiken (analogReadResolution(12)). Hierdoor krijgen we waarden tussen 0 en 4095. Dit geeft de robot straks vier keer zoveel detail om zelfs de kleinste kleurverschillen op de baan te herkennen.
-
-Onafhankelijke kanalen: Door zes aparte analoge pinnen (D34, D35, D32, D33, D25, D26) in een for-loop achter elkaar uit te lezen, bewijzen we dat de 6 sensoren op de array onafhankelijk van elkaar werken en elkaar niet storen.
+## Werking & Verificatie
+1. **12-bit ADC-resolutie (`analogReadResolution(12)`):** Levert meetwaarden van `0` (maximale reflectie / helder wit) tot `4095` (minimale reflectie / diep zwart).
+2. **Typische gemeten referentiewaarden:**
+   - **Wit papier:** ca. `1350 – 2300`
+   - **Zwarte lijn (tape/toner):** ca. `3800 – 4095`
+3. **Controle in de Seriële Monitor (`115200 baud`):** Schuif de zwarte lijn langzaam van links (`S1`) naar rechts (`S8`) onder de sensorbalk en controleer of de piekwaarde (`~4000`) in exact dezelfde volgorde van `S1` naar `S8` verschuift.
