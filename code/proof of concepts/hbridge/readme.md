@@ -21,5 +21,6 @@ Deze test valideert de PWM-snelheidsregeling en draairichting van beide DC-motor
 2. **Stilstand (1,0 s):** Alle ingangen worden op `0` gezet.
 3. **Draaien op de plaats (1,5 s):** De linkermotor draait vooruit (`+130`) en de rechtermotor achteruit (`-130`), wat een bocht naar rechts simuleert.
 4. **Verificatie:** Controleer of beide wielen daadwerkelijk vooruit draaien bij een positieve snelheid; draait een wiel achteruit, wissel dan de twee motordraden op `OUT1` en `OUT2` om.
-<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/78514d86-50f2-4e62-aac9-78d469d270b4" />
+<img width="1416" height="780" alt="image" src="https://github.com/user-attachments/assets/cc52e7bd-9a9a-4733-990a-b60be08a22b2" />
+
 
