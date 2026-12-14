@@ -5,18 +5,15 @@ lege repository die je als template kan gebruiken om een eigen repository te sta
 ![A description of my image](images/empty.png)
 
   
-# Elektronisch Aansluitschema
+# Linefollower Robot — 8-Sensor PID & WiFi Dashboard
 
-In deze map staat het EasyEDA-ontwerp (`easyeda_linefollower_planB.json`). Hieronder de volledige pinmapping op de Arduino Nano ESP32:
+Een autonome lijnvolgende robot gebouwd met een **Arduino Nano ESP32**, **DRV8833** motordriver en een **8-kanaals analoge IR-sensorarray**. De robot regelt zijn koers met een deterministische **PID-regelaar** op een vaste cyclus van **5000 µs** en is draadloos te kalibreren en te tunen via een mobiel webdashboard (`192.168.4.1`).
 
-| Arduino Pin | Verbonden met | Signaal / Functie |
-| :--- | :--- | :--- |
-| `D5` | DRV8833 `AIN1` | Linker motor vooruit (PWM) |
-| `D3` | DRV8833 `AIN2` | Linker motor achteruit (PWM) |
-| `D9` | DRV8833 `BIN1` | Rechter motor vooruit (PWM) |
-| `D7` | DRV8833 `BIN2` | Rechter motor achteruit (PWM) |
-| `A0` t/m `A7` | IR-array `S1` t/m `S8` | Analoge lijnsensoren (links = `A0`, rechts = `A7`) |
-| `D4` | Drukknop naar `GND` | Optionele fysieke Start/Stop-knop (`INPUT_PULLUP`) |
-| `D10` | LED (met voorschakelweerstand) | Optionele status-LED |
-| `VIN` / `GND` | Voeding / DRV8833 | Gemeenschappelijke massa (`GND`) en voeding |
-
+## Repository-overzicht
+- **[bill of materials/](bill%20of%20materials/readme.md)** — Overzicht van alle gebruikte elektronische en mechanische componenten.
+- **[code/proof of concepts/](code/proof%20of%20concepts/readme.md)** — Deeltesten voor de H-brug, sensoren, interrupts en draadloze communicatie.
+- **[code/finaal/](code/finaal/readme.md)** — De definitieve lijnvolger-firmware (`finaal.ino`) met PID-regeling, flash-opslag en webinterface.
+- **[gebruiksaanwijzing/](gebruiksaanwijzing/readme.md)** — Handleiding om de robot in te schakelen, te kalibreren en te besturen via smartphone.
+- **[instructable/](instructable/readme.md)** — Stapsgewijze bouw- en afstelgids.
+- **[parcours/](parcours/readme.md)** — Afdrukbare testbanen en printinstructies.
+- **[technische tekeningen/](technische%20tekeningen/elektronisch/readme.md)** — Elektrische aansluittabel en mechanische opbouw.
