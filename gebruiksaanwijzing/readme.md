@@ -17,11 +17,4 @@
 3. Controleer via de 8 bolletjes bovenaan (`[L]` t/m `[R]`) of de sensoren boven de lijn groen oplichten.
 4. Zet de robot met de middelste sensoren op de startlijn en druk op **▶ START**.
 5. Pas eventueel snelheid of PID-waarden aan en druk op **OPSLAAN** om ze permanent te bewaren.
-### kalibratie
-uitleg kalibratie  
 
-### settings
-De robot rijdt stabiel met volgende parameters:  
-
-### start/stop button
-uitleg locatie + werking start/stop button
