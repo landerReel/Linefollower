@@ -1,25 +1,18 @@
-# Proof of Concept: 8-kanaals Analoge IR-sensorarray
+# Proof of Concept: Hardware-interrupt & Start/Stop-drukknop
 
-Deze test controleert de uitlezing, volgorde (links naar rechts) en het contrast tussen een witte ondergrond en een zwarte lijn voor alle 8 infrarood-reflectiesensoren op 12-bit resolutie (`0–4095`).
+Deze test demonstreert hoe een fysieke drukknop via een hardware-interrupt (`FALLING` edge) onmiddellijk de status van de robot (`GESTOPT` ↔ `ACTIEF`) omschakelt, zonder dat de hoofdregelkring geblokkeerd wordt door `delay()`.
 
 ## Aansluitschema
 
-| Arduino Nano ESP32 | IR-sensorarray Pin | Positie op robot | Positiegewicht (PID) |
-| :--- | :--- | :--- | :---: |
-| `A0` | `S1` (OUT1) | Uiterst links | `-7` |
-| `A1` | `S2` (OUT2) | Links-buiten | `-5` |
-| `A2` | `S3` (OUT3) | Links-midden | `-3` |
-| `A3` | `S4` (OUT4) | Links-centrum | `-1` |
-| `A4` | `S5` (OUT5) | Rechts-centrum | `+1` |
-| `A5` | `S6` (OUT6) | Rechts-midden | `+3` |
-| `A6` | `S7` (OUT7) | Rechts-buiten | `+5` |
-| `A7` | `S8` (OUT8) | Uiterst rechts | `+7` |
-| `3V3` (of `5V`) | `VCC` | Voeding sensorbalk | — |
-| `GND` | `GND` | Gemeenschappelijke massa | — |
+| Arduino Nano ESP32 | Component | Aansluiting | Functie |
+| :--- | :--- | :--- | :--- |
+| `D4` | Drukknop (poot 1) | `INPUT_PULLUP` | Signaalpin (standaard `HIGH`, bij indrukken `LOW`) |
+| `GND` | Drukknop (poot 2) | Massa | Trekt `D4` naar `0 V` bij indrukken |
+| `D10` | Status-LED (anode `+`) | Via 220 Ω–330 Ω weerstand | Visuele statusindicatie (`HIGH` = actief) |
+| `GND` | Status-LED (kathode `-`) | Massa | Gemeenschappelijke massa |
 
 ## Werking & Verificatie
-1. **12-bit ADC-resolutie (`analogReadResolution(12)`):** Levert meetwaarden van `0` (maximale reflectie / helder wit) tot `4095` (minimale reflectie / diep zwart).
-2. **Typische gemeten referentiewaarden:**
-   - **Wit papier:** ca. `1350 – 2300`
-   - **Zwarte lijn (tape/toner):** ca. `3800 – 4095`
-3. **Controle in de Seriële Monitor (`115200 baud`):** Schuif de zwarte lijn langzaam van links (`S1`) naar rechts (`S8`) onder de sensorbalk en controleer of de piekwaarde (`~4000`) in exact dezelfde volgorde van `S1` naar `S8` verschuift.
+1. **Interne pull-up (`INPUT_PULLUP`):** Houdt pin `D4` in rust op `3,3 V` (`HIGH`), waardoor geen externe pull-upweerstand nodig is.
+2. **Interrupt Service Routine (`IRAM_ATTR`):** Bij het indrukken van de knop (`HIGH` → `LOW`, `FALLING`) wordt `handleButtonInterrupt()` direct in het snelle interne RAM uitgevoerd.
+3. **Software-debouncing (200 ms):** Voorkomt dat mechanisch trillen van de knopcontacten (contactdender) één druk op de knop registreert als meerdere start/stop-commando's.
+4. **Verificatie:** Druk herhaaldelijk op de knop en controleer of zowel de status-LED op `D10` als de melding in de Seriële Monitor (`115200 baud`) telkens exact één keer omschakelt.
