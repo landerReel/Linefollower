@@ -1,22 +1,17 @@
+# Datasheets & Componentdocumentatie
 
-# Datasheets & Technische Documentatie
+In deze map worden de technische datasheets en referentiegegevens van de gebruikte hardwarecomponenten bijgehouden.
 
-In deze map worden de officiële datasheets bewaard van alle kerncomponenten die in deze line follower robot worden gebruikt. 
+## Overzicht Componenten & Belangrijkste Specificaties
 
-Dit garandeert dat we altijd toegang hebben tot de juiste pin-outs, maximale stroomsterktes (ratings) en absolute limieten (zoals de 3.3V logica van de ESP32), zelfs als online bronnen verdwijnen.
+| Component | Belangrijkste specificaties | Gebruik in dit project |
+| :--- | :--- | :--- |
+| **Arduino Nano ESP32** | ESP32-S3 microcontroller (240 MHz), 3,3 V logisch niveau, 12-bit ADC (`0–4095`), ingebouwde WiFi/BLE, `VIN` 6–21 V | Hoofdbesturing, 5000 µs PID-regelkring, flash-opslag (`Preferences`) en WiFi-webserver |
+| **DRV8833 Dual H-Bridge** | Voedingsspanning `2,7 V – 10,8 V`, tot `1,5 A` continu per kanaal (`2 A` piek), PWM-aansturing tot 50 kHz | Bidirectionele PWM-snelheidsregeling van de linker- (`D5`/`D3`) en rechtermotor (`D9`/`D7`) |
+| **8-kanaals IR-sensorarray** | 8× analoge infrarood emitter/fototransistor-paren, optimale detectieafstand `2 – 10 mm` | Lijndetectie op `A0` t/m `A7` (genormaliseerd naar `0–1000`) |
+| **18650 Li-ion batterijen (2S)** | Nominale spanning `7,4 V` (`8,4 V` volgeladen) | Voeding voor zowel de motordriver als de microcontroller (via hoofdschakelaar) |
 
-## Componenten in dit project:
-
-1. **Microcontroller:** [Arduino Nano ESP32](https://docs.arduino.cc/hardware/nano-esp32/)
-   * *Specificaties:* U-blox NORA-W106 (ESP32-S3), 3.3V Logica, 12-bit ADC.
-2. **Motor Driver (H-Brug):** [Texas Instruments DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf)
-   * *Specificaties:* Dual H-Bridge, Max 1.5A per kanaal (piek 2A), werkspanning 2.7V - 10.8V.
-3. **Voeding (Step-Down):** [Texas Instruments LM2596](https://www.ti.com/lit/ds/symlink/lm2596.pdf)
-   * *Specificaties:* 3A Step-Down Voltage Regulator, afgesteld op 5.0V output voor de ESP32.
-4. **Lijn-Sensoren:** [Pololu QTR-8A (of vergelijkbaar)](https://www.pololu.com/file/0J12/QTR-8x.pdf)
-   * *Specificaties:* Analoge reflectiesensoren, optimale leesafstand 3mm, werkt op 3.3V.
-5. **Motoren:** [Aslong JGA12-N20-30](https://www.pololu.com/file/0J303/pololu-micro-metal-gearmotors.pdf) *(Referentie Pololu N20)*
-   * *Specificaties:* 6V DC Micro-motor, 30:1 Gearbox, 500 RPM, D-as 3mm.
-
-## Bestanden
+## Aandachtspunten uit de datasheets
+- **Logische spanning (3,3 V):** De Arduino Nano ESP32 werkt op **3,3 V** I/O-niveau; zorg ervoor dat de uitgangen van de IR-sensorarray niet hoger dan `3,3 V` op de analoge pinnen (`A0`–`A7`) zetten.
+- **Gemeenschappelijke massa (`GND`):** De `GND` van de batterijvoeding, DRV8833, IR-sensorarray en Arduino Nano ESP32 moeten onderling verbonden zijn voor een stabiele referentie.
 *Upload de gedownloade PDF-bestanden van deze componenten in deze map.*
